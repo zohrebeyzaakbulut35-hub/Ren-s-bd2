@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for beren ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Caveat:wght@500;600&display=swap');
+
+:root {
+ --green:#71896e;
+ --dark:#354a39;
+ --lav:#aa91c8;
+ --pale:#eee7f4;
+ --paper:#fffdf5;
+ --pink:#e9b9b9;
+ --yellow:#eee1a7;
+}
+
+* { box-sizing:border-box; }
+
+body {
+ margin:0;
+ color:var(--dark);
+ font-family:'DM Sans',sans-serif;
+ background-color:#f1eee5;
+ background-image:radial-gradient(#b7ae9c 0.7px,transparent 0.7px);
+ background-size:12px 12px;
+}
+
+button { font-family:inherit; cursor:pointer; }
+
+.page {
+ display:none;
+ min-height:100vh;
+ padding:25px 18px 65px;
+ animation:enter .45s ease;
+}
+
+.page.active { display:block; }
+
+@keyframes enter {
+ from { opacity:0; transform:translateY(12px); }
+ to { opacity:1; transform:translateY(0); }
+}
+
+.wrapper { max-width:850px; margin:auto; }
+
+.paper {
+ background:var(--paper);
+ border:1px solid #e4dfd0;
+ box-shadow:4px 5px 0 #d9d3c5;
+ padding:28px;
+ position:relative;
+}
+
+.tape {
+ position:absolute;
+ width:85px;
+ height:23px;
+ background:#c7b7dcbb;
+ top:-11px;
+ left:40%;
+ transform:rotate(-4deg);
+}
+
+.tape.green { background:#a7ba98bb; }
+
+.hand {
+ font-family:'Caveat',cursive;
+}
+
+.serif { font-family:'Playfair Display',serif; }
+
+.eyebrow {
+ font-family:'DM Mono',monospace;
+ font-size:10px;
+ letter-spacing:3px;
+ color:var(--green);
+ text-transform:uppercase;
+}
+
+h1 {
+ font:500 clamp(44px,9vw,82px)/1.05 'Playfair Display',serif;
+ margin:18px 0;
+}
+
+h1 em { color:var(--lav); }
+
+h2 {
+ font:500 39px 'Playfair Display',serif;
+ margin:12px 0;
+}
+
+p { line-height:1.8; font-size:14px; }
+
+.primary {
+ background:var(--dark);
+ color:white;
+ border-radius:3px;
+ padding:13px 22px;
+ border:1px solid var(--dark);
+ transition:.25s;
+}
+
+.primary:hover {
+ background:var(--lav);
+ border-color:var(--lav);
+ transform:translateY(-3px);
+}
+
+.back {
+ border:0;
+ background:transparent;
+ color:var(--green);
+ font-family:'DM Mono',monospace;
+ font-size:12px;
+ margin:5px 0 22px;
+ padding:8px 0;
+}
+
+.sticker {
+ display:inline-block;
+ background:var(--pale);
+ color:#78638e;
+ border-radius:50%;
+ padding:13px;
+ transform:rotate(9deg);
+ font-size:23px;
+}
+
+.topline {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px dashed #c9c2b5;
+ padding-bottom:13px;
+ font:10px 'DM Mono',monospace;
+ letter-spacing:2px;
+}
+
+.intro-layout {
+ display:grid;
+ grid-template-columns:1fr .8fr;
+ align-items:center;
+ gap:25px;
+ margin-top:35px;
+}
+
+.hero-note {
+ background:#e7eddc;
+ padding:22px;
+ transform:rotate(3deg);
+ box-shadow:3px 4px 0 #cbd4c2;
+ text-align:center;
+}
+
+.hero-note .hand { font-size:27px; }
+
+.hero-note img {
+ width:100%;
+ height:190px;
+ object-fit:cover;
+ margin-top:12px;
+ border:7px solid white;
+}
+
+.decor {
+ font-size:26px;
+ margin:15px 0;
+ letter-spacing:9px;
+}
+
+.menu-grid {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:16px;
+ margin-top:35px;
+}
+
+.menu-card {
+ min-height:155px;
+ padding:20px;
+ border:1px solid #e4dfd0;
+ text-align:left;
+ color:var(--dark);
+ position:relative;
+ box-shadow:3px 4px 0 #ddd6c8;
+ transition:.25s;
+}
+
+.menu-card:hover { transform:rotate(-2deg) translateY(-5px); }
+
+.menu-card:nth-child(1) { background:#e8eddf; }
+.menu-card:nth-child(2) { background:#eee7f5; }
+.menu-card:nth-child(3) { background:#f7ebdf; }
+.menu-card:nth-child(4) { background:#f2e9c9; }
+
+.menu-card .icon { font-size:32px; display:block; margin-bottom:13px; }
+.menu-card strong { font:23px 'Playfair Display',serif; }
+.menu-card small { display:block; margin-top:6px; font:10px 'DM Mono',monospace; opacity:.7; }
+
+.section-head {
+ text-align:center;
+ margin:30px 0;
+}
+
+.section-head .hand { font-size:23px; color:var(--lav); }
+
+.polaroid {
+ background:white;
+ padding:10px 10px 28px;
+ box-shadow:3px 5px 12px #4d46321a;
+ transform:rotate(-2deg);
+}
+
+.polaroid:nth-child(2) { transform:rotate(2deg); }
+
+.polaroid img {
+ display:block;
+ width:100%;
+ aspect-ratio:4/5;
+ object-fit:cover;
+}
+
+.polaroid p {
+ font:20px 'Caveat',cursive;
+ text-align:center;
+ margin:8px 0 -16px;
+}
+
+.gallery {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:22px;
+ margin:30px 0;
+}
+
+.gallery img {
+ width:100%;
+ height:auto;
+ display:block;
+ border:8px solid white;
+ box-shadow:3px 5px 12px #4d46321a;
+}
+
+.caption {
+ text-align:center;
+ font:italic 21px 'Playfair Display',serif;
+ color:var(--lav);
+}
+
+.puzzle {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ width:min(100%,420px);
+ aspect-ratio:1;
+ gap:4px;
+ margin:25px auto;
+ padding:5px;
+ background:#ded6e9;
+ border:1px solid #c9b9db;
+}
+
+.tile {
+ background-image:url("puzzle.jpg");
+ background-size:300% 300%;
+ border:2px solid #faf7ef;
+ cursor:grab;
+ min-width:0;
+}
+
+.tile.selected { outline:4px solid var(--lav); }
+
+#puzzleMessage {
+ display:none;
+ text-align:center;
+ background:#e9eddf;
+ padding:22px;
+ margin-top:20px;
+}
+
+#puzzleMessage .hand {
+ font-size:32px;
+ color:#76618e;
+}
+
+.envelope {
+ display:inline-block;
+ font-size:100px;
+ cursor:pointer;
+ transition:.4s;
+}
+
+.envelope:hover { transform:rotate(-10deg) scale(1.1); }
+
+.letter {
+ display:none;
+ background:#fffdf4;
+ border:1px dashed #b6a4ca;
+ padding:25px;
+ margin-top:20px;
+ white-space:pre-wrap;
+ text-align:left;
+ line-height:2;
+ font:19px 'Caveat',cursive;
+}
+
+.cake {
+ font-size:100px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.cake:hover { transform:scale(1.1); }
+
+.footer {
+ text-align:center;
+ font:20px 'Caveat',cursive;
+ color:var(--lav);
+ padding:35px 0 10px;
+}
+
+@media(max-width:580px) {
+ .intro-layout { grid-template-columns:1fr; }
+ .hero-note { max-width:290px; margin:15px auto; }
+ .gallery { gap:12px; }
+ .paper { padding:20px; }
+ .menu-card { min-height:135px; padding:14px; }
+ .menu-card strong { font-size:20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<div class="page active" id="cover">
+ <div class="wrapper">
+  <div class="paper" style="margin-top:35px">
+   <div class="tape"></div>
+   <div class="topline">
+    <span>THE BEREN EDITION</span>
+    <span>NO. 017 ♡</span>
+   </div>
+
+   <div class="intro-layout">
+    <div>
+     <div class="eyebrow">01 april · birthday special</div>
+     <h1>YOU ARE NOT <em>SIXTEEN</em> ANYMORE LOSER.</h1>
+     <p>unfortunately, time passes.</p>
+     <div class="decor">✿ ✦ ♡ ✧</div>
+     <button class="primary" onclick="go('home')">open your gift →</button>
+    </div>
+
+    <div class="hero-note">
+     <div class="hand">a little something for you</div>
+     <img src="puzzle.jpg" alt="Our photo">
+     <div class="hand">besties since forever ♡</div>
+    </div>
+   </div>
+
+   <div class="footer">made with love & questionable decisions.</div>
+  </div>
+ </div>
+</div>
+
+<!-- HOME -->
+<div class="page" id="home">
+ <div class="wrapper">
+  <div class="paper">
+   <div class="topline">
+    <span>BEREN'S LITTLE WORLD</span>
+    <span>01 / 04 / 2027</span>
+   </div>
+
+   <div class="section-head">
+    <div class="sticker">♡</div>
+    <div class="eyebrow" style="margin-top:18px">a very special person</div>
+    <h1 style="font-size:65px">Dear <em>Beren,</em></h1>
+    <p>your birthday, your rules. explore a little.</p>
+    <div class="hand" style="font-size:25px">pick something, birthday girl ↓</div>
+   </div>
+
+   <div class="menu-grid">
+    <button class="menu-card" onclick="go('puzzle')">
+     <span class="icon">🧩</span>
+     <strong>The puzzle</strong>
+     <small>put us together</small>
+    </button>
+
+    <button class="menu-card" onclick="go('memories')">
+     <span class="icon">📸</span>
+     <strong>Photo album</strong>
+     <small>little pieces of us</small>
+    </button>
+
+    <button class="menu-card" onclick="go('letter')">
+     <span class="icon">💌</span>
+     <strong>Open me</strong>
+     <small>a letter for you</small>
+    </button>
+
+    <button class="menu-card" onclick="go('wish')">
+     <span class="icon">🎂</span>
+     <strong>Make a wish</strong>
+     <small>one more candle</small>
+    </button>
+   </div>
+
+   <div class="footer">a tiny website for a big friendship ♡</div>
+  </div>
+ </div>
+</div>
+
+<!-- PUZZLE -->
+<div class="page" id="puzzle">
+ <div class="wrapper">
+  <button class="back" onclick="go('home')">← BACK TO THE MENU</button>
+
+  <div class="paper">
+   <div class="tape green"></div>
+   <div class="section-head">
+    <div class="eyebrow">little challenge no. 01</div>
+    <h2>Put us together.</h2>
+    <p>Drag the pieces or tap two pieces to swap them.</p>
+   </div>
+
+   <div class="puzzle" id="board"></div>
+
+   <p style="text-align:center;font-family:'DM Mono';font-size:11px">
+    MOVES: <span id="moves">0</span>
+   </p>
+
+   <div id="puzzleMessage">
+    <div class="hand">at least yours is not shrimp ♡</div>
+    <p>HAHAHAHA. you did it!</p>
+   </div>
+
+   <div style="text-align:center">
+    <button class="primary" onclick="shufflePuzzle()">shuffle ↻</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- MEMORIES -->
+<div class="page" id="memories">
+ <div class="wrapper">
+  <button class="back" onclick="go('home')">← BACK TO THE MENU</button>
+
+  <div class="paper">
+   <div class="section-head">
+    <div class="eyebrow">little pieces of the past</div>
+    <h2>Our photo album.</h2>
+    <p>two photos, countless memories.</p>
+   </div>
+
+   <div class="gallery">
+    <div class="polaroid">
+     <img src="puzzle.jpg" alt="Us together">
+     <p>just us ♡</p>
+    </div>
+    <div class="polaroid">
+     <img src="memory.jpg" alt="Another memory">
+     <p>what is happening here</p>
+    </div>
+   </div>
+
+   <div class="caption">four years already?</div>
+   <p style="text-align:center">and somehow there is still more to come.</p>
+  </div>
+ </div>
+</div>
+
+<!-- LETTER -->
+<div class="page" id="letter">
+ <div class="wrapper">
+  <button class="back" onclick="go('home')">← BACK TO THE MENU</button>
+
+  <div class="paper" style="text-align:center">
+   <div class="eyebrow">something from me</div>
+   <h2>A little letter.</h2>
+   <p>there's something inside this envelope.</p>
+
+   <div class="envelope" onclick="openLetter()">💌</div>
+
+   <div class="hand" style="font-size:22px">tap to open</div>
+
+   <div class="letter" id="letterContent">
+YOUR LETTER GOES HERE.
+Write your own message here.
+
+Love, ♡
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- WISH -->
+<div class="page" id="wish">
+ <div class="wrapper">
+  <button class="back" onclick="go('home')">← BACK TO THE MENU</button>
+
+  <div class="paper" style="text-align:center">
+   <div class="eyebrow">one last thing</div>
+   <h2>Make a wish.</h2>
+   <p>you deserve a little magic today.</p>
+
+   <div class="cake" id="cake">🎂</div>
+
+   <button class="primary" onclick="blow()">blow the candles ♡</button>
+
+   <div id="wishMessage" style="display:none">
+    <h2 style="color:var(--lav)">Happy Birthday!</h2>
+    <p>I hope this year brings you so many beautiful things.</p>
+    <div class="hand" style="font-size:30px">you deserve the world ♡</div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script>
+function go(id) {
+ document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+ if(id === 'puzzle' && !started) shufflePuzzle();
+}
+
+let pieces = [];
+let selected = null;
+let moves = 0;
+let started = false;
+let dragFrom = null;
+
+function shufflePuzzle() {
+ started = true;
+ selected = null;
+ moves = 0;
+ document.getElementById('moves').textContent = 0;
+ document.getElementById('puzzleMessage').style.display = 'none';
+
+ pieces = [0,1,2,3,4,5,6,7,8];
+
+ // A solvable shuffle, using swaps from the solved arrangement.
+ for(let i=0;i<35;i++) {
+   let a = Math.floor(Math.random()*9);
+   let b = Math.floor(Math.random()*9);
+   [pieces[a],pieces[b]] = [pieces[b],pieces[a]];
+ }
+
+ drawPuzzle();
+}
+
+function drawPuzzle() {
+ const board = document.getElementById('board');
+ board.innerHTML = '';
+
+ pieces.forEach((piece,index) => {
+   const tile = document.createElement('div');
+   tile.className = 'tile';
+   tile.draggable = true;
+
+   let row = Math.floor(piece/3);
+   let col = piece%3;
+
+   tile.style.backgroundPosition =
+     (col*50)+'% '+(row*50)+'%';
+
+   if(selected === index) tile.classList.add('selected');
+
+   tile.addEventListener('click',()=>choose(index));
+
+   tile.addEventListener('dragstart',()=>{
+     dragFrom = index;
+   });
+
+   tile.addEventListener('dragover',e=>e.preventDefault());
+
+   tile.addEventListener('drop',e=>{
+     e.preventDefault();
+     if(dragFrom !== null) swap(dragFrom,index);
+     dragFrom = null;
+   });
+
+   board.appendChild(tile);
+ });
+}
+
+function choose(index) {
+ if(selected === null) {
+   selected = index;
+   drawPuzzle();
+ } else if(selected === index) {
+   selected = null;
+   drawPuzzle();
+ } else {
+   swap(selected,index);
+ }
+}
+
+function swap(a,b) {
+ [pieces[a],pieces[b]] = [pieces[b],pieces[a]];
+ selected = null;
+ moves++;
+ document.getElementById('moves').textContent = moves;
+ drawPuzzle();
+
+ if(pieces.every((p,i)=>p===i)) {
+   document.getElementById('puzzleMessage').style.display = 'block';
+ }
+}
+
+function openLetter() {
+ const letter = document.getElementById('letterContent');
+ letter.style.display = letter.style.display === 'block' ? 'none' : 'block';
+}
+
+function blow() {
+ document.getElementById('cake').textContent = '🎂✨';
+ document.getElementById('wishMessage').style.display = 'block';
+}
+</script>
+
+</body>
+</html>

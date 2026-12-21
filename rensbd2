@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beren's Little Universe ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #71866c;
+  --dark-green: #354b3c;
+  --light-green: #dce6d6;
+  --purple: #aaa0c9;
+  --light-purple: #e8e2f1;
+  --cream: #faf8f0;
+  --paper: #fffdf7;
+  --ink: #394238;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Quicksand', sans-serif;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 20px 60px;
+  animation: appear .5s ease;
+}
+
+.screen.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.paper {
+  background: var(--paper);
+  border: 1px solid #e6e2d7;
+  box-shadow: 5px 6px 0 #e6e2d7;
+  border-radius: 5px;
+}
+
+.small-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--green);
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 { font-size: clamp(42px, 8vw, 75px); }
+h2 { font-size: clamp(32px, 6vw, 48px); }
+
+button.primary {
+  background: var(--dark-green);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+button.primary:hover {
+  background: var(--green);
+  transform: translateY(-3px);
+}
+
+button.back {
+  background: transparent;
+  border: 1px solid #c9cbbb;
+  padding: 9px 15px;
+  color: var(--dark-green);
+  border-radius: 3px;
+}
+
+button.back:hover { background: var(--light-green); }
+
+/* COVER */
+
+#cover {
+  background:
+    radial-gradient(circle at 15% 20%, #e8e2f1 0 8%, transparent 8.5%),
+    radial-gradient(circle at 85% 80%, #dce6d6 0 10%, transparent 10.5%),
+    var(--cream);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#cover.active { display: flex; }
+
+.cover-card {
+  max-width: 650px;
+  width: 100%;
+  padding: 55px 25px;
+  position: relative;
+}
+
+.cover-card h1 {
+  color: var(--dark-green);
+  line-height: 1.12;
+  margin: 25px 0;
+}
+
+.cover-card h1 span {
+  color: #9486b6;
+  font-style: italic;
+}
+
+.cover-sticker {
+  position: absolute;
+  right: 8%;
+  top: 8%;
+  font-size: 35px;
+  transform: rotate(15deg);
+}
+
+.cover-bottom {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #8a927f;
+  margin: 25px 0;
+}
+
+/* HOME */
+
+.home-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.home-header {
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.home-header h1 {
+  margin: 10px 0;
+  color: var(--dark-green);
+}
+
+.home-header p {
+  color: #858879;
+  font-size: 14px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 25px;
+}
+
+.menu-card {
+  min-height: 175px;
+  padding: 25px;
+  text-align: left;
+  border: 1px solid #e5e1d6;
+  background: var(--paper);
+  box-shadow: 4px 5px 0 #e5e1d6;
+  border-radius: 4px;
+  color: var(--ink);
+  transition: .2s;
+  position: relative;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px) rotate(-1deg);
+  box-shadow: 7px 8px 0 #d8d8c9;
+}
+
+.menu-card .emoji {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 13px;
+}
+
+.menu-card strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  display: block;
+  font-weight: 500;
+}
+
+.menu-card small {
+  display: block;
+  margin-top: 8px;
+  color: #858879;
+  font-size: 12px;
+}
+
+.home-footer {
+  text-align: center;
+  margin-top: 40px;
+  color: #969889;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* GENERAL SECTION */
+
+.section-wrap {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin: 25px 0 35px;
+}
+
+.section-heading h2 {
+  color: var(--dark-green);
+  margin: 12px 0;
+}
+
+.section-heading p {
+  color: #858879;
+  font-size: 13px;
+}
+
+/* PUZZLE */
+
+.puzzle-card {
+  max-width: 550px;
+  margin: auto;
+  padding: 25px;
+  text-align: center;
+}
+
+.puzzle {
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  background: #e8e2f1;
+  padding: 7px;
+}
+
+.piece {
+  border: 2px solid white;
+  background-image: url("puzzle.jpg");
+  background-size: 300% 300%;
+  cursor: pointer;
+  min-width: 0;
+  aspect-ratio: 1;
+  transition: .15s;
+}
+
+.piece.selected {
+  outline: 4px solid #9c8cbe;
+  transform: scale(.94);
+}
+
+.puzzle-note {
+  font-size: 13px;
+  color: #858879;
+  line-height: 1.7;
+}
+
+#puzzle-message {
+  display: none;
+  margin: 20px auto 0;
+  padding: 18px;
+  background: var(--light-green);
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: var(--dark-green);
+}
+
+/* MEMORIES */
+
+.memory-card {
+  max-width: 550px;
+  margin: auto;
+  padding: 22px;
+  transform: rotate(-1deg);
+}
+
+.photo-frame {
+  background: white;
+  padding: 12px 12px 45px;
+  box-shadow: 0 3px 12px #00000012;
+  position: relative;
+}
+
+.photo-frame img {
+  width: 100%;
+  display: block;
+  max-height: 550px;
+  object-fit: cover;
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: 13px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #777;
+}
+
+.memory-note {
+  text-align: center;
+  font-size: 13px;
+  color: #858879;
+  margin: 25px 0 5px;
+}
+
+/* LETTER */
+
+.letter-area {
+  max-width: 620px;
+  margin: auto;
+  text-align: center;
+}
+
+.envelope {
+  width: 230px;
+  height: 155px;
+  margin: 65px auto 30px;
+  background: #dce6d6;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 4px 5px 0 #c8d3c1;
+  transition: .3s;
+}
+
+.envelope:hover { transform: translateY(-5px); }
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 115px solid transparent;
+  border-right: 115px solid transparent;
+  border-top: 90px solid #b7c9ae;
+  z-index: 2;
+}
+
+.envelope:after {
+  content: "♡";
+  position: absolute;
+  top: 65px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 36px;
+  color: #8d7daf;
+  z-index: 3;
+}
+
+.letter-paper {
+  display: none;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 35px;
+  text-align: left;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  background: #fffdf7;
+  border: 1px solid #e5dfd2;
+  box-shadow: 5px 6px 0 #e5dfd2;
+}
+
+.letter-paper.open { display: block; animation: appear .5s ease; }
+
+/* WISH */
+
+.wish-card {
+  max-width: 600px;
+  margin: auto;
+  padding: 35px 25px;
+  text-align: center;
+}
+
+.cake {
+  font-size: 75px;
+  margin: 20px 0;
+}
+
+.wish-card h2 {
+  color: var(--dark-green);
+}
+
+.wish-card p {
+  line-height: 1.8;
+  color: #777e70;
+}
+
+#wish-message {
+  display: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: #8879a9;
+  margin-top: 25px;
+}
+
+.decor {
+  text-align: center;
+  color: #a69ac2;
+  letter-spacing: 12px;
+  margin: 25px 0;
+}
+
+@media(max-width: 520px) {
+  .menu-grid { gap: 12px; }
+  .menu-card { min-height: 155px; padding: 17px; }
+  .menu-card strong { font-size: 19px; }
+  .screen { padding: 20px 14px 45px; }
+  .letter-paper { padding: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING SCREEN -->
+<section id="cover" class="screen active">
+  <div class="cover-card paper">
+    <div class="cover-sticker">✿</div>
+    <div class="small-label">A VERY IMPORTANT ANNOUNCEMENT</div>
+    <h1>YOU ARE NOT<br><span>SIXTEEN</span><br>ANYMORE LOSER.</h1>
+    <div class="cover-bottom">04 JANUARY · BIRTHDAY EDITION</div>
+    <button class="primary" onclick="showScreen('home')">OPEN YOUR GIFT →</button>
+    <div class="decor">✦ ♡ ✦</div>
+  </div>
+</section>
+
+<!-- MAIN MENU -->
+<section id="home" class="screen">
+  <div class="home-wrap">
+    <header class="home-header">
+      <div class="small-label">A LITTLE PLACE MADE FOR YOU</div>
+      <h1>Beren's Universe ♡</h1>
+      <p>Four years, countless memories and one very special person.</p>
+      <div class="decor">✿ ✦ ♡ ✦ ✿</div>
+    </header>
+
+    <div class="menu-grid">
+      <button class="menu-card" onclick="showScreen('puzzle')">
+        <span class="emoji">🧩</span>
+        <strong>Little Puzzle</strong>
+        <small>Put the pieces together.</small>
+      </button>
+
+      <button class="menu-card" onclick="showScreen('memories')">
+        <span class="emoji">📷</span>
+        <strong>Memory Lane</strong>
+        <small>A little moment to keep.</small>
+      </button>
+
+      <button class="menu-card" onclick="showScreen('letter')">
+        <span class="emoji">💌</span>
+        <strong>For Your Eyes Only</strong>
+        <small>Something I wanted to tell you.</small>
+      </button>
+
+      <button class="menu-card" onclick="showScreen('wish')">
+        <span class="emoji">🎂</span>
+        <strong>Make a Wish</strong>
+        <small>It's your special day!</small>
+      </button>
+    </div>
+
+    <div class="home-footer">MADE WITH LOVE · EST. FOUR YEARS AGO</div>
+  </div>
+</section>
+
+<!-- PUZZLE -->
+<section id="puzzle" class="screen">
+  <div class="section-wrap">
+    <button class="back" onclick="showScreen('home')">← BACK HOME</button>
+
+    <div class="section-heading">
+      <div class="small-label">A LITTLE CHALLENGE</div>
+      <h2>Piece by Piece</h2>
+      <p>Tap two pieces to switch their places.</p>
+    </div>
+
+    <div class="puzzle-card paper">
+      <div class="small-label">THE GREAT BEREN PUZZLE</div>
+
+      <div class="puzzle" id="puzzle-board"></div>
+
+      <p class="puzzle-note">
+        Put everything back where it belongs.<br>
+        You can do it. Probably.
+      </p>
+
+      <button class="primary" onclick="shufflePuzzle()">SHUFFLE AGAIN ↻</button>
+
+      <div id="puzzle-message">at least yours is not shrimp</div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories" class="screen">
+  <div class="section-wrap">
+    <button class="back" onclick="showScreen('home')">← BACK HOME</button>
+
+    <div class="section-heading">
+      <div class="small-label">A MOMENT FROZEN IN TIME</div>
+      <h2>Memory Lane</h2>
+      <p>Some memories deserve their own little corner.</p>
+    </div>
+
+    <div class="memory-card paper">
+      <div class="photo-frame">
+        <img src="memory.jpg" alt="A special memory">
+        <div class="photo-caption">one for the scrapbook ♡</div>
+      </div>
+    </div>
+
+    <p class="memory-note">
+      Four years of friendship and still collecting memories.
+    </p>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="screen">
+  <div class="section-wrap">
+    <button class="back" onclick="showScreen('home')">← BACK HOME</button>
+
+    <div class="section-heading">
+      <div class="small-label">SEALED WITH LOVE</div>
+      <h2>A Little Letter</h2>
+      <p>There's something waiting for you.</p>
+    </div>
+
+    <div class="letter-area">
+      <div class="envelope" onclick="openLetter()"></div>
+      <div class="small-label">TAP THE ENVELOPE TO OPEN</div>
+
+      <div class="letter-paper" id="letter-paper">
+        Dear Beren,
+
+        [WRITE YOUR OWN LETTER HERE]
+
+        Happy birthday, loser. ♡
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIRTHDAY WISH -->
+<section id="wish" class="screen">
+  <div class="section-wrap">
+    <button class="back" onclick="showScreen('home')">← BACK HOME</button>
+
+    <div class="section-heading">
+      <div class="small-label">THE MAIN EVENT</div>
+      <h2>Happy Birthday!</h2>
+      <p>January 4 · Your day, your rules.</p>
+    </div>
+
+    <div class="wish-card paper">
+      <div class="cake">🎂</div>
+      <h2>Make a wish, Beren.</h2>
+      <p>
+        Another year of being wonderfully chaotic.<br>
+        I hope this one brings you a thousand reasons to smile.
+      </p>
+
+      <button class="primary" onclick="makeWish()">I MADE A WISH ✨</button>
+
+      <div id="wish-message">
+        I hope it comes true. ♡
+      </div>
+    </div>
+
+    <div class="decor">✦ ♡ ✿ ♡ ✦</div>
+  </div>
+</section>
+
+<script>
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// PUZZLE
+const board = document.getElementById('puzzle-board');
+let pieces = [];
+let selected = null;
+let solved = false;
+
+function createPuzzle() {
+  board.innerHTML = '';
+  pieces.forEach((piece, index) => {
+    const tile = document.createElement('div');
+    tile.className = 'piece';
+    tile.style.backgroundPosition =
+      `${(piece % 3) * 50}% ${Math.floor(piece / 3) * 50}%`;
+
+    tile.dataset.position = piece;
+    tile.addEventListener('click', () => selectPiece(index, tile));
+    board.appendChild(tile);
+  });
+}
+
+function selectPiece(index, tile) {
+  if (solved) return;
+
+  const tiles = board.children;
+
+  if (selected === null) {
+    selected = index;
+    tile.classList.add('selected');
+    return;
+  }
+
+  if (selected === index) {
+    tile.classList.remove('selected');
+    selected = null;
+    return;
+  }
+
+  [pieces[selected], pieces[index]] =
+    [pieces[index], pieces[selected]];
+
+  selected = null;
+  createPuzzle();
+  checkPuzzle();
+}
+
+function shufflePuzzle() {
+  solved = false;
+  selected = null;
+  document.getElementById('puzzle-message').style.display = 'none';
+
+  pieces = [0,1,2,3,4,5,6,7,8];
+
+  do {
+    for (let i = pieces.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pieces[i], pieces[j]] = [pieces[j], pieces[i]];
+    }
+  } while (pieces.every((value, index) => value === index));
+
+  createPuzzle();
+}
+
+function checkPuzzle() {
+  if (pieces.every((value, index) => value === index)) {
+    solved = true;
+    document.getElementById('puzzle-message').style.display = 'block';
+  }
+}
+
+shufflePuzzle();
+
+// LETTER
+function openLetter() {
+  document.getElementById('letter-paper').classList.toggle('open');
+}
+
+// WISH
+function makeWish() {
+  document.getElementById('wish-message').style.display = 'block';
+}
+</script>
+
+</body>
+</html>

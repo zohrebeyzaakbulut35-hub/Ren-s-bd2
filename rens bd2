@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beren's little universe ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --green:#687e65;--dark:#344a3b;--sage:#dce5d5;
+ --purple:#a99ac8;--lav:#ece6f3;--cream:#faf8f0;
+ --paper:#fffdf7;--ink:#394238;--muted:#858879;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Quicksand,sans-serif}
+button{font:inherit;cursor:pointer}
+.screen{display:none;min-height:100vh;padding:28px 18px 65px;animation:fade .45s ease}
+.screen.active{display:block}
+#cover.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.paper{background:var(--paper);border:1px solid #e6e2d7;box-shadow:5px 6px 0 #e6e2d7;border-radius:4px}
+.mono{font:11px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:var(--green)}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(43px,8vw,76px)}
+h2{font-size:clamp(34px,6vw,49px)}
+p{line-height:1.8}
+.primary{background:var(--dark);color:white;border:0;padding:13px 23px;border-radius:3px;font-weight:700;letter-spacing:1px;transition:.2s}
+.primary:hover{background:var(--green);transform:translateY(-3px)}
+.back{background:transparent;border:1px solid #c9cbbb;padding:9px 15px;color:var(--dark);border-radius:3px}
+.back:hover{background:var(--sage)}
+.decor{text-align:center;color:var(--purple);letter-spacing:12px;margin:25px 0}
+.wrap{max-width:900px;margin:auto}
+.heading{text-align:center;margin:30px 0}
+.heading h2{color:var(--dark);margin:12px 0}
+.heading p{font-size:13px;color:var(--muted)}
+.center{text-align:center}
+
+/* floating decorations */
+.floating{position:fixed;pointer-events:none;z-index:0;opacity:.5;font-size:20px;animation:float 5s ease-in-out infinite}
+.f1{top:13%;left:5%}.f2{top:65%;right:5%;animation-delay:1s}
+.f3{top:35%;right:8%;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-15px) rotate(12deg)}}
+
+/* cover */
+#cover{align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 15% 20%,#e8e2f1 0 8%,transparent 8.5%),radial-gradient(circle at 85% 80%,#dce6d6 0 10%,transparent 10.5%),var(--cream)}
+.cover-card{max-width:680px;width:100%;padding:55px 24px;position:relative}
+.cover-card h1{line-height:1.08;color:var(--dark);margin:25px 0}
+.cover-card h1 span{color:#9486b6;font-style:italic}
+.sticker{position:absolute;font-size:35px;right:9%;top:8%;transform:rotate(15deg)}
+.cover-date{font:11px 'DM Mono',monospace;letter-spacing:2px;color:var(--muted);margin:24px}
+
+/* music */
+.musicbar{position:fixed;bottom:13px;right:13px;z-index:20;background:var(--paper);border:1px solid #dcd9ce;box-shadow:3px 3px 0 #e5e1d6;border-radius:30px;padding:8px 13px;display:flex;align-items:center;gap:9px;font-size:12px}
+.musicbar button{border:0;background:var(--sage);border-radius:50%;width:31px;height:31px;color:var(--dark);font-weight:bold}
+.musicbar span{max-width:145px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* home */
+.homehead{text-align:center;padding:35px 10px 20px}
+.homehead h1{color:var(--dark);margin:12px 0}
+.homehead p{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:25px auto;max-width:760px}
+.menu-card{min-height:160px;padding:23px;text-align:left;background:var(--paper);border:1px solid #e5e1d6;box-shadow:4px 5px 0 #e5e1d6;border-radius:4px;color:var(--ink);transition:.2s}
+.menu-card:hover{transform:translateY(-5px) rotate(-1deg)}
+.menu-card .emoji{font-size:27px;display:block;margin-bottom:12px}
+.menu-card strong{font:22px 'Playfair Display',serif;font-weight:500}
+.menu-card small{display:block;margin-top:8px;color:var(--muted);line-height:1.5}
+.footer{text-align:center;color:#969889;font:10px 'DM Mono',monospace;letter-spacing:2px;margin:35px}
+
+/* story */
+.story-card{max-width:700px;margin:auto;padding:35px;line-height:2}
+.story-card h3{font-size:29px;color:var(--green);margin-top:0}
+.story-card p{font-size:15px}
+.story-card .bigquote{font:italic 25px 'Playfair Display',serif;color:#8e80ad;text-align:center;margin:30px 0}
+.stamps{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.stamp{padding:12px 15px;border:1px dashed #a9a0bd;background:#f5f1f8;transform:rotate(-2deg);font-size:12px}
+
+/* photo gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:720px;margin:auto}
+.polaroid{background:white;padding:11px 11px 40px;box-shadow:0 4px 14px #00000012;position:relative;transform:rotate(-1deg)}
+.polaroid:nth-child(even){transform:rotate(1.5deg)}
+.polaroid img{width:100%;height:260px;object-fit:cover;display:block;background:var(--lav)}
+.polaroid figcaption{position:absolute;bottom:12px;left:0;width:100%;text-align:center;font:italic 16px 'Playfair Display',serif;color:#777}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:25px}
+
+/* park */
+.park-card{max-width:680px;margin:auto;padding:20px}
+.park-card img{width:100%;max-height:430px;object-fit:cover;display:block;background:var(--sage)}
+.park-caption{text-align:center;padding:18px 8px}
+.park-caption h3{font-size:28px;color:var(--green);margin:8px}
+.park-caption p{font-size:14px;color:var(--muted)}
+
+/* puzzle */
+.puzzle-card{max-width:540px;margin:auto;padding:24px;text-align:center}
+.puzzle{width:min(100%,420px);aspect-ratio:1;margin:20px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--lav);padding:7px}
+.piece{border:2px solid white;background-image:url("photos/puzzle.jpg");background-size:300% 300%;cursor:pointer;min-width:0;aspect-ratio:1}
+.piece.selected{outline:4px solid var(--purple);transform:scale(.94)}
+#puzzle-message{display:none;margin:20px auto 0;padding:18px;background:var(--sage);font:23px 'Playfair Display',serif;color:var(--dark)}
+
+/* letter */
+.envelope{width:230px;height:155px;margin:55px auto 25px;background:var(--sage);position:relative;cursor:pointer;box-shadow:4px 5px 0 #c8d3c1;transition:.3s}
+.envelope:hover{transform:translateY(-5px)}
+.envelope:before{content:"";position:absolute;top:0;left:0;border-left:115px solid transparent;border-right:115px solid transparent;border-top:90px solid #b7c9ae;z-index:2}
+.envelope:after{content:"♡";position:absolute;top:65px;left:0;width:100%;text-align:center;font-size:36px;color:#8d7daf;z-index:3}
+.letter-paper{display:none;max-width:620px;margin:30px auto;padding:35px;line-height:1.9;white-space:pre-wrap;font:17px 'Playfair Display',serif;background:var(--paper);border:1px solid #e5dfd2;box-shadow:5px 6px 0 #e5dfd2}
+.letter-paper.open{display:block;animation:fade .5s}
+
+/* birthday */
+.birthday{max-width:620px;margin:auto;padding:38px 25px;text-align:center}
+.cake{font-size:75px;margin:15px}
+.birthday h2{color:var(--dark)}
+.birthday p{color:var(--muted)}
+#wish-message{display:none;color:#8879a9;font:24px 'Playfair Display',serif;margin-top:25px}
+
+@media(max-width:550px){
+ .grid{gap:11px}.menu-card{padding:16px;min-height:145px}.menu-card strong{font-size:19px}
+ .gallery{gap:12px}.polaroid img{height:180px}
+ .screen{padding:20px 13px 75px}.story-card{padding:23px}
+ .musicbar span{max-width:105px}
+}
+</style>
+</head>
+
+<body>
+<div class="floating f1">✿</div><div class="floating f2">♡</div><div class="floating f3">✦</div>
+
+<audio id="song" loop>
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="musicbar">
+ <button id="musicButton" onclick="toggleMusic()">♫</button>
+ <span>You Get Me So High · The Neighbourhood</span>
+</div>
+
+<!-- COVER -->
+<section id="cover" class="screen active">
+ <div class="cover-card paper">
+  <div class="sticker">✿</div>
+  <div class="mono">A VERY IMPORTANT ANNOUNCEMENT</div>
+  <h1>YOU ARE NOT<br><span>SIXTEEN</span><br>ANYMORE LOSER.</h1>
+  <div class="cover-date">04 JANUARY · BIRTHDAY EDITION</div>
+  <button class="primary" onclick="showScreen('home');startMusic()">OPEN YOUR GIFT →</button>
+  <div class="decor">✦ ♡ ✦</div>
+ </div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="screen">
+ <div class="wrap">
+  <header class="homehead">
+   <div class="mono">A LITTLE PLACE MADE FOR YOU</div>
+   <h1>Beren's Universe ♡</h1>
+   <p>Four years, countless memories and one very chaotic friendship.</p>
+   <div class="decor">✿ ✦ ♡ ✦ ✿</div>
+  </header>
+
+  <div class="grid">
+   <button class="menu-card" onclick="showScreen('story')"><span class="emoji">📖</span><strong>Our Story</strong><small>Four years of questionable decisions.</small></button>
+   <button class="menu-card" onclick="showScreen('park')"><span class="emoji">🌳</span><strong>Our Park</strong><small>Our little place in this world.</small></button>
+   <button class="menu-card" onclick="showScreen('memories')"><span class="emoji">📸</span><strong>The Evidence</strong><small>Proof that we were actually there.</small></button>
+   <button class="menu-card" onclick="showScreen('puzzle')"><span class="emoji">🧩</span><strong>Little Puzzle</strong><small>Put the pieces together.</small></button>
+   <button class="menu-card" onclick="showScreen('letter')"><span class="emoji">💌</span><strong>For Your Eyes Only</strong><small>A little something for you.</small></button>
+   <button class="menu-card" onclick="showScreen('birthday')"><span class="emoji">🎂</span><strong>Birthday Girl</strong><small>It's finally your day!</small></button>
+  </div>
+  <div class="footer">MADE WITH LOVE · EST. FOUR YEARS AGO</div>
+ </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="screen">
+ <div class="wrap">
+  <button class="back" onclick="showScreen('home')">← BACK HOME</button>
+  <div class="heading"><div class="mono">THE HISTORY OF TWO IDIOTS</div><h2>Our Little History</h2><p>Four years of friendship. What could possibly go wrong?</p></div>
+  <div class="story-card paper">
+   <h3>Dear Beren,</h3>
+   <p>We had a year full of terrible choices in boys, drinking sessions, and packs we kept buying again even after saying we'd quit.</p>
+   <p>Somehow, everything ended. The chaos, the drama, the bad decisions...</p>
+   <p>But we're still here.</p>
+   <p>Four years later, through all the mess, we're still us.</p>
+   <p>We have our own park, our own memories, our own stupid jokes and stories that probably wouldn't make sense to anyone else.</p>
+   <div class="bigquote">"Everything changed, but somehow we stayed."</div>
+   <p>And honestly? I wouldn't trade our ridiculous friendship for anything.</p>
+   <p>Here's to us, you idiot. ♡</p>
+   <div class="stamps"><span class="stamp">BAD DECISIONS CLUB</span><span class="stamp">STILL HERE</span><span class="stamp">FOUR YEARS ♡</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- PARK -->
+<section id="park" class="screen">
+ <div class="wrap">
+  <button class="back" onclick="showScreen('home')">← BACK HOME</button>
+  <div class="heading"><div class="mono">OUR LITTLE CORNER OF THE WORLD</div><h2>Our Park</h2><p>Some places become special because of the people in them.</p></div>
+  <div class="park-card paper">
+   <img src="photos/park.jpg" alt="Our park">
+   <div class="park-caption">
+    <div class="mono">A PLACE THAT FEELS LIKE OURS</div>
+    <h3>Meet me where we always are.</h3>
+    <p>So many conversations, laughs and memories. Just our park, just us.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories" class="screen">
+ <div class="wrap">
+  <button class="back" onclick="showScreen('home')">← BACK HOME</button>
+  <div class="heading"><div class="mono">THE EVIDENCE</div><h2>Memory Lane</h2><p>Photographic evidence of our questionable existence.</p></div>
+  <div class="gallery">
+   <figure class="polaroid"><img src="photos/memory1.jpg" alt="Memory one"><figcaption>one for the scrapbook ♡</figcaption></figure>
+   <figure class="polaroid"><img src="photos/memory2.jpg" alt="Memory two"><figcaption>us being us</figcaption></figure>
+   <figure class="polaroid"><img src="photos/memory3.jpg" alt="Memory three"><figcaption>another day, another story</figcaption></figure>
+   <figure class="polaroid"><img src="photos/memory4.jpg" alt="Memory four"><figcaption>forever in the archives</figcaption></figure>
+  </div>
+  <p class="note">Four years of memories and counting. ♡</p>
+ </div>
+</section>
+
+<!-- PUZZLE -->
+<section id="puzzle" class="screen">
+ <div class="wrap">
+  <button class="back" onclick="showScreen('home')">← BACK HOME</button>
+  <div class="heading"><div class="mono">A LITTLE CHALLENGE</div><h2>Piece by Piece</h2><p>Tap two pieces to switch their places.</p></div>
+  <div class="puzzle-card paper">
+   <div class="mono">THE GREAT BEREN PUZZLE</div>
+   <div class="puzzle" id="puzzle-board"></div>
+   <p class="note">Put everything back where it belongs. You can do it. Probably.</p>
+   <button class="primary" onclick="shufflePuzzle()">SHUFFLE AGAIN ↻</button>
+   <div id="puzzle-message">at least yours is not shrimp</div>
+  </div>
+ </div>
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="screen">
+ <div class="wrap">
+  <button class="back" onclick="showScreen('home')">← BACK HOME</button>
+  <div class="heading"><div class="mono">SEALED WITH LOVE</div><h2>A Little Letter</h2><p>There's something waiting for you.</p></div>
+  <div class="center">
+   <div class="envelope" onclick="openLetter()"></div>
+   <div class="mono">TAP THE ENVELOPE TO OPEN</div>
+  </div>
+  <div class="letter-paper" id="letter-paper">Dear Beren,
+
+[WRITE YOUR OWN LETTER HERE]
+
+Happy birthday, loser. ♡</div>
+ </div>
+</section>
+
+<!-- BIRTHDAY -->
+<section id="birthday" class="screen">
+ <div class="wrap">
+  <button class="back" onclick="showScreen('home')">← BACK HOME</button>
+  <div class="heading"><div class="mono">THE MAIN EVENT · JANUARY 4</div><h2>Happy Birthday!</h2><p>Another year of being wonderfully chaotic.</p></div>
+  <div class="birthday paper">
+   <div class="cake">🎂</div>
+   <h2>Make a wish, Beren.</h2>
+   <p>I hope this year brings you a thousand reasons to smile, unforgettable memories and everything you've been wishing for.</p>
+   <p>And obviously, more years of putting up with me.</p>
+   <button class="primary" onclick="makeWish()">I MADE A WISH ✨</button>
+   <div id="wish-message">I hope it comes true. ♡</div>
+  </div>
+  <div class="decor">✦ ♡ ✿ ♡ ✦</div>
+ </div>
+</section>
+
+<script>
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// MUSIC
+const song=document.getElementById('song');
+const musicButton=document.getElementById('musicButton');
+let playing=false;
+
+function startMusic(){
+ song.play().then(()=>{
+  playing=true;
+  musicButton.textContent='Ⅱ';
+ }).catch(()=>{});
+}
+function toggleMusic(){
+ if(playing){
+  song.pause();
+  playing=false;
+  musicButton.textContent='♫';
+ }else{
+  startMusic();
+ }
+}
+
+// PUZZLE
+const board=document.getElementById('puzzle-board');
+let pieces=[],selected=null,solved=false;
+
+function createPuzzle(){
+ board.innerHTML='';
+ pieces.forEach((piece,index)=>{
+  const tile=document.createElement('div');
+  tile.className='piece';
+  tile.style.backgroundPosition=
+   `${(piece%3)*50}% ${Math.floor(piece/3)*50}%`;
+  tile.addEventListener('click',()=>selectPiece(index,tile));
+  board.appendChild(tile);
+ });
+}
+
+function selectPiece(index,tile){
+ if(solved)return;
+ if(selected===null){
+  selected=index;
+  tile.classList.add('selected');
+  return;
+ }
+ if(selected===index){
+  tile.classList.remove('selected');
+  selected=null;
+  return;
+ }
+ [pieces[selected],pieces[index]]=[pieces[index],pieces[selected]];
+ selected=null;
+ createPuzzle();
+ checkPuzzle();
+}
+
+function shufflePuzzle(){
+ solved=false;
+ selected=null;
+ document.getElementById('puzzle-message').style.display='none';
+ pieces=[0,1,2,3,4,5,6,7,8];
+ do{
+  for(let i=pieces.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [pieces[i],pieces[j]]=[pieces[j],pieces[i]];
+  }
+ }while(pieces.every((v,i)=>v===i));
+ createPuzzle();
+}
+
+function checkPuzzle(){
+ if(pieces.every((v,i)=>v===i)){
+  solved=true;
+  document.getElementById('puzzle-message').style.display='block';
+ }
+}
+shufflePuzzle();
+
+// LETTER
+function openLetter(){
+ document.getElementById('letter-paper').classList.toggle('open');
+}
+
+// WISH
+function makeWish(){
+ document.getElementById('wish-message').style.display='block';
+}
+</script>
+</body>
+</html>
